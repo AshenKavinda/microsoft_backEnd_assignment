@@ -1,0 +1,113 @@
+# User Management API - Essential CRUD Routes
+@baseUrl = http://localhost:5243
+###
+# GET - Read all users
+GET {{baseUrl}}/users
+Accept: application/json
+
+HTTP/1.1 200  - OK
+connection: close
+content-type: application/json; charset=utf-8
+date: Mon, 20 Oct 2025 12:07:38 GMT
+server: Kestrel
+transfer-encoding: chunked
+###
+# POST - Create new user
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john.doe@example.com",
+  "age": 30
+}
+
+HTTP/1.1 201  - Created
+connection: close
+content-type: application/json; charset=utf-8
+date: Mon, 20 Oct 2025 12:07:35 GMT
+server: Kestrel
+location: /users/1
+transfer-encoding: chunked
+###
+# POST - Create second user
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Jane Smith",
+  "email": "jane.smith@example.com",
+  "age": 25
+}
+
+HTTP/1.1 201  - Created
+connection: close
+content-type: application/json; charset=utf-8
+date: Mon, 20 Oct 2025 12:09:11 GMT
+server: Kestrel
+location: /users/2
+transfer-encoding: chunked
+###
+# GET - Read specific user by ID
+GET {{baseUrl}}/users/1
+Accept: application/json
+
+HTTP/1.1 200  - OK
+connection: close
+content-type: application/json; charset=utf-8
+date: Mon, 20 Oct 2025 12:08:45 GMT
+server: Kestrel
+transfer-encoding: chunked
+###
+# PUT - Update user
+PUT {{baseUrl}}/users/1
+Content-Type: application/json
+
+{
+  "name": "John Updated",
+  "email": "john.updated@example.com",
+  "age": 31
+}
+
+HTTP/1.1 200  - OK
+connection: close
+content-type: application/json; charset=utf-8
+date: Mon, 20 Oct 2025 12:09:18 GMT
+server: Kestrel
+transfer-encoding: chunked
+###
+# DELETE - Delete user
+DELETE {{baseUrl}}/users/2
+
+HTTP/1.1 204  - No Content
+connection: close
+date: Mon, 20 Oct 2025 12:09:22 GMT
+server: Kestrel
+###
+# GET - Verify deletion (should show remaining users)
+GET {{baseUrl}}/users
+Accept: application/json
+###
+# VALIDATION TEST - Empty name (should fail)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "test@example.com",
+  "age": 25
+}
+###
+# VALIDATION TEST - Invalid email (should fail)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "invalid-email",
+  "age": 25
+}
+###
+# ERROR TEST - Get non-existent user (should return 404)
+GET {{baseUrl}}/users/999
+Accept: application/json
